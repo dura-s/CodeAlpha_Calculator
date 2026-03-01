@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+    <head><title >Calculator</title>
+     
+    <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+      <div class="dudu">
+        <div class="dura">
+          <div class="pre"></div>
+          <div class="current"></div>
+        </div>
+        <div class="button">
+          <button class="duu">C</button>
+          <button class="di">()</button>
+          <button class="di">%</button>
+          <button class="oper">/</button> 
+          <button>7</button>
+          <button>8</button>
+          <button>9</button>
+          <button class="di">X</button>
+          <button>4</button>
+          <button>5</button>
+          <button>6</button>
+          <button class="oper">-</button>
+          <button>1</button>
+          <button>2</button>
+          <button>3</button>
+          <button class="oper">+</button>
+          <button>+/-</button>
+          <button>0</button>
+          <button >.</button>
+          <button class="du">=</button>
+        </div>
+      </div>
+      <script src="calculator.js"></script>
+      <script>
+        // Keyboard support for calculator
+        document.addEventListener('keydown', function(e) {
+          const key = e.key;
+          const btnMap = {
+            '+': '+', '-': '-', '*': 'X', '/': '/', '%': '%', '.': '.',
+            'Enter': '=', '=': '=', 'c': 'C', 'C': 'C',
+          };
+          let targetBtn = null;
+          if (!isNaN(key)) {
+            targetBtn = Array.from(document.querySelectorAll('.button button')).find(b => b.textContent === key);
+          } else if (btnMap[key]) {
+            targetBtn = Array.from(document.querySelectorAll('.button button')).find(b => b.textContent === btnMap[key]);
+          }
+          if (targetBtn) {
+            targetBtn.click();
+          }
+          if (key === 'Escape') {
+            document.querySelector('.duu').click();
+          }
+          if (key === '(' || key === ')') {
+            // Parentheses not implemented, but could be added
+          }
+        });
+      </script>
+      
+    </body>
+    
+</html>
